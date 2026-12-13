@@ -295,6 +295,8 @@ function defaultSettings() {
       adminAfkPrompt: "",
       supportPrompt: "",
       disguisePrompt: "",
+      // Support bot welcomes players who join (and explains a quiet server).
+      greetPlayers: true,
       // Support bot may answer open questions nobody else is answering.
       joinConversations: true,
       // Keep a notebook of durable facts (announcements, plans) from chat.
@@ -405,6 +407,7 @@ function applySettingsUpdate(current, input) {
     for (const k of ["adminAfkPrompt", "supportPrompt", "disguisePrompt"]) {
       if (typeof ai[k] === "string") next.ai[k] = ai[k].slice(0, 20000);
     }
+    if (typeof ai.greetPlayers === "boolean") next.ai.greetPlayers = ai.greetPlayers;
     if (typeof ai.joinConversations === "boolean") next.ai.joinConversations = ai.joinConversations;
     if (typeof ai.learnFromChat === "boolean") next.ai.learnFromChat = ai.learnFromChat;
     if (typeof ai.quietServerMessage === "string") next.ai.quietServerMessage = ai.quietServerMessage.trim().slice(0, 500) || DEFAULT_QUIET_SERVER_MESSAGE;
@@ -2290,6 +2293,10 @@ async function greetJoiningPlayer(entry, playerName, { firstTimeHint = false } =
   const firstTime = firstTimeHint || await resolveFirstTime(playerName);
   markPlayerKnown(playerName);
   if (entry.state !== "connected") return;
+  // Greetings off: the support bot stays silent on joins and only speaks
+  // when spoken to or when it can answer something. The join is still
+  // recorded above, so first-time detection keeps working.
+  if (mode === "support" && settings.ai.greetPlayers === false) return;
 
   let msg = null;
   if (mode === "support") {

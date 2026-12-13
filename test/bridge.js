@@ -165,6 +165,28 @@ async function main() {
       assert.deepStrictEqual(post.body.allowed_mentions, { parse: [] });
     });
 
+    await test("with greetings turned off, a joining player hears nothing", async () => {
+      const io = require("../node_modules/socket.io/client-dist/socket.io.js");
+      const socket = io(base, { transports: ["websocket"] });
+      const setGreet = (on) => new Promise((resolve) => socket.emit("update_settings", { ai: { greetPlayers: on } }, resolve));
+      try {
+        await new Promise((resolve, reject) => { socket.once("init", resolve); socket.once("connect_error", reject); });
+        await setGreet(false);
+        const status = await (await fetch(`${base}/api/status`)).json();
+        assert.strictEqual(status.settings.ai.greetPlayers, false);
+        api.respond = () => "Welcome Alex!";
+        const chats = plugin.chats.length, requests = api.requests.length, posts = discord.posts.length;
+        await event({ type: "player_join", player: "Alex", firstTime: true });
+        await sleep(5000); // greetings wait 1.5-3.5 s before sending
+        assert.deepStrictEqual(plugin.chats.slice(chats), []);
+        assert.strictEqual(api.requests.length, requests, "asked the model for a greeting");
+        assert.strictEqual(discord.posts.length, posts);
+      } finally {
+        await setGreet(true);
+        socket.close();
+      }
+    });
+
     await test("a mention gets an AI reply in game and on Discord, and can't ping @everyone", async () => {
       api.respond = (r) => (trigger(r).includes("claim land") ? "@everyone use /lands create, Steve!" : "[silent]");
       const before = discord.posts.length;

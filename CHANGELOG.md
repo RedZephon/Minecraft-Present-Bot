@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.5.4
+
+### Features
+- **Setting to stop the support bot welcoming players.**
+  - New toggle in Settings → Support bot: "Welcome players who join" (on by default, so nothing changes until you turn it off).
+  - Off: the support bot says nothing when someone joins, including the "it's quiet right now" note. It still answers @mentions and whispers, and joins conversations if "Join in when it can help" is on.
+  - Joins are still recorded, so first-time detection and the activity stats keep working.
+  - Disguise and admin-AFK sessions are unaffected.
+
+### Tests
+- A check that a joining player hears nothing, and the model isn't asked, while greetings are off.
+
 ## v2.5.3
 
 ### Fixes
