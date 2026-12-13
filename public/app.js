@@ -1274,6 +1274,7 @@ function openSettings() {
   $('sTimezone').value = s.timezone || '';
   $('sTimezone').placeholder = getBrowserTimezone();
   $('sStaff').value = (s.staffUsernames || []).join(', ');
+  setToggle($('sAiGreetPlayers'), s.ai?.greetPlayers !== false);
   setToggle($('sAiJoinConversations'), s.ai?.joinConversations !== false);
   setToggle($('sAiLearnFromChat'), s.ai?.learnFromChat !== false);
   $('sAiQuietMessage').value = s.ai?.quietServerMessage || '';
@@ -1349,6 +1350,7 @@ function saveSettings() {
       adminAfkPrompt: promptValue('sAiAdminPrompt', state.defaultPrompts.adminAfk),
       supportPrompt: promptValue('sAiSupportPrompt', state.defaultPrompts.support),
       disguisePrompt: promptValue('sAiDisguisePrompt', state.defaultPrompts.disguise),
+      greetPlayers: $('sAiGreetPlayers').classList.contains('on'),
       joinConversations: $('sAiJoinConversations').classList.contains('on'),
       learnFromChat: $('sAiLearnFromChat').classList.contains('on'),
       quietServerMessage: $('sAiQuietMessage').value.trim(),

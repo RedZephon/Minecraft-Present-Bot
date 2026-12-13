@@ -260,6 +260,13 @@
           <h3>Support bot</h3>
           <div class="toggle-row">
             <div class="toggle-info">
+              <div class="toggle-title">Welcome players who join</div>
+              <div class="toggle-desc">Greets players as they join, and when nobody else is on, explains why it's quiet and when people are usually around. Off: it says nothing on joins.</div>
+            </div>
+            <button class="toggle" id="sAiGreetPlayers" role="switch" aria-checked="true" aria-label="Welcome players who join" data-action="settings-toggle"></button>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
               <div class="toggle-title">Join in when it can help</div>
               <div class="toggle-desc">Answers open questions nobody else is answering ("does anyone know how to…"), and follow-ups in conversations it's part of. It stays out of players' own conversations. Off: it only answers @mentions and whispers.</div>
             </div>
@@ -275,7 +282,7 @@
           <div class="field" style="margin-top:14px;">
             <label for="sAiQuietMessage">Why the server is quiet</label>
             <textarea id="sAiQuietMessage" rows="2" maxlength="500"></textarea>
-            <div class="field-note">When someone joins and nobody else is on, the support bot welcomes them, explains this, and says when people are usually on.</div>
+            <div class="field-note">When someone joins and nobody else is on, the support bot welcomes them, explains this, and says when people are usually on. Only used while "Welcome players who join" is on.</div>
           </div>
         </div>
         <div class="settings-section">
